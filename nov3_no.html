@@ -1,0 +1,167 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>no page - magical sky</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #070828;
+    color: #c79ac0;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin: 0;
+    color: #f5f5f5;
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-size: 1.2em;
+    margin: 15px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  img {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 15px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s;
+  }
+
+  img:hover {
+    transform: scale(1.05);
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #010139;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  a:hover {
+    background-color: #bea0b2;
+    transform: translateY(-2px);
+  }
+
+  /* النجوم */
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+  }
+
+  @keyframes moveUp {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+
+  @keyframes twinkleBig {
+    0% {opacity: 0.3; transform: scale(1);}
+    50% {opacity: 1; transform: scale(1.2);}
+    100% {opacity: 0.3; transform: scale(1);}
+  }
+
+  /* Shooting star */
+  .shooting {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(45deg, white, transparent);
+    transform: rotate(45deg);
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2em; }
+    p { font-size: 1em; }
+    img { width: 220px; }
+    a { padding: 10px 20px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>awwww</h1>
+<p>i will try to share my feelings more w you</p>
+
+<img src="https://i.postimg.cc/nLrjrqWz/sad-snoopy.jpg" alt="sad cat">
+
+<a href="index.html">go back</a>
+
+<script>
+// إنشاء النجوم
+const numStars = 80;
+for (let i = 0; i < numStars; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+    star.style.top = `${Math.random() * window.innerHeight}px`;
+    star.style.left = `${Math.random() * window.innerWidth}px`;
+    star.style.opacity = Math.random() * 0.8 + 0.2;
+
+    if (i % 10 === 0) {
+        star.style.animation = `twinkleBig ${Math.random()*3+2}s infinite`;
+    } else {
+        star.style.animation = `moveUp ${Math.random()*3+2}s linear infinite`;
+    }
+
+    document.body.appendChild(star);
+}
+
+// Shooting star بشكل عشوائي كل فترة
+function shootingStar() {
+    const shoot = document.createElement('div');
+    shoot.className = 'shooting';
+    shoot.style.top = `${Math.random() * window.innerHeight / 2}px`;
+    shoot.style.left = `-${Math.random() * 200}px`;
+    document.body.appendChild(shoot);
+
+    shoot.animate([
+        { transform: 'translateX(0) translateY(0)', opacity: 1 },
+        { transform: 'translateX(500px) translateY(200px)', opacity: 0 }
+    ], { duration: 1500, easing: 'ease-out' });
+
+    setTimeout(() => { shoot.remove(); }, 1500);
+}
+
+// shooting stars بشكل طبيعي كل 2 ثانية
+setInterval(() => {
+    if (Math.random() < 0.6) {
+        shootingStar();
+    }
+}, 2000);
+
+</script>
+
+</body>
+</html>
+

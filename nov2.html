@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feelings Question</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #070828;
+    color: #c79ac0;
+    overflow: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2.5em;
+    color: #f5f5f5;
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-size: 1.2em;
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 20px;
+  }
+
+  .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+  }
+
+  .added-image {
+    width: 300px;
+    max-width: 80%;
+    border-radius: 15px;
+  }
+
+  .buttons-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  button.option {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    background-color: #010139;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+  }
+
+  button.option:hover {
+    background-color: #bea0b2;
+    transform: translateY(-2px);
+  }
+
+  /* النجوم */
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+  }
+
+  @keyframes moveUp {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+
+  @keyframes twinkleBig {
+    0% {opacity: 0.3; transform: scale(1);}
+    50% {opacity: 1; transform: scale(1.2);}
+    100% {opacity: 0.3; transform: scale(1);}
+  }
+
+  .shooting {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(45deg, white, transparent);
+    transform: rotate(45deg);
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2em; }
+    p { font-size: 1em; }
+    .buttons-wrapper { max-width: 150px; }
+    button.option { font-size: 14px; padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>welcome meto</h1>
+<p>do you know that i love u more than you know?</p>
+
+<div class="content-wrapper">
+  <img src="https://i.postimg.cc/nr2bNDmp/download-(4).jpg" alt="cute image" class="added-image">
+
+  <div class="buttons-wrapper">
+    <button class="option" onclick="goNext('yes')">yes</button>
+    <button class="option" onclick="goNext('no')">no</button>
+  </div>
+</div>
+
+<script>
+function goNext(answer) {
+  if (answer === 'yes') {
+    window.location.href = 'nov3.html';
+  } else {
+    window.location.href = 'nov3_no.html';
+  }
+}
+
+// إنشاء النجوم
+const numStars = 100;
+for (let i = 0; i < numStars; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 3 + 1;
+  star.style.width = `${size}px`;
+  star.style.height = `${size}px`;
+  star.style.top = `${Math.random() * window.innerHeight}px`;
+  star.style.left = `${Math.random() * window.innerWidth}px`;
+  star.style.opacity = Math.random() * 0.8 + 0.2;
+
+  if (i % 10 === 0) {
+    star.style.animation = `twinkleBig ${Math.random()*3+2}s infinite`;
+  } else {
+    star.style.animation = `moveUp ${Math.random()*3+2}s linear infinite`;
+  }
+
+  document.body.appendChild(star);
+}
+
+function shootingStar() {
+  const shoot = document.createElement('div');
+  shoot.className = 'shooting';
+  shoot.style.top = `${Math.random() * window.innerHeight / 2}px`;
+  shoot.style.left = `-${Math.random() * 200}px`;
+  document.body.appendChild(shoot);
+
+  shoot.animate([
+    { transform: 'translateX(0) translateY(0)', opacity: 1 },
+    { transform: 'translateX(500px) translateY(200px)', opacity: 0 }
+  ], { duration: 1500, easing: 'ease-out' });
+
+  setTimeout(() => { shoot.remove(); }, 1500);
+}
+
+setInterval(() => { if(Math.random() < 0.6) shootingStar(); }, 2000);
+</script>
+
+</body>
+</html>
+

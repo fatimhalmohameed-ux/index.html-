@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Feelings - Mobile Friendly</title>
+<style>
+    body {
+        background-color: #070828;
+        color: #c79ac0;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 15px;
+        font-size: 2em;
+        position: relative;
+        z-index: 2;
+    }
+
+    #container {
+        position: relative;
+        width: 100%;
+        height: calc(100% - 60px);
+        padding: 10px;
+    }
+
+    .feeling-box {
+        position: absolute;
+        padding: 8px 12px;
+        border-radius: 12px;
+        color: white;
+        font-size: 14px;
+        max-width: 160px;
+        word-wrap: break-word;
+        transition: transform 0.2s;
+        cursor: default;
+        background-color: #9b59b6;
+    }
+
+    .feeling-box:hover {
+        transform: scale(1.05);
+    }
+
+    /* النجوم */
+    .star {
+        position: absolute;
+        border-radius: 50%;
+        background: white;
+        opacity: 0.8;
+        z-index: 0;
+    }
+
+    @keyframes moveUp {
+        0% {transform: translateY(0);}
+        50% {transform: translateY(-8px);}
+        100% {transform: translateY(0);}
+    }
+
+    @keyframes twinkleBig {
+        0% {opacity: 0.3; transform: scale(1);}
+        50% {opacity: 1; transform: scale(1.2);}
+        100% {opacity: 0.3; transform: scale(1);}
+    }
+
+    @media (max-width: 500px) {
+        h1 { font-size: 1.5em; }
+        .feeling-box { font-size: 13px; max-width: 140px; padding: 6px 10px; }
+    }
+</style>
+</head>
+<body>
+
+<h1>All Feelings</h1>
+<div id="container"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAWx0M93qV0ys0txXhPAwp1S8cUHH_PFGE",
+  authDomain: "feelings-62eaf.firebaseapp.com",
+  databaseURL: "https://feelings-62eaf-default-rtdb.firebaseio.com",
+  projectId: "feelings-62eaf",
+  storageBucket: "feelings-62eaf.appspot.com",
+  messagingSenderId: "132421790858",
+  appId: "1:132421790858:web:576041d373e01df68a1173",
+  measurementId: "G-8MKCVJ1HPE"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// عرض الرسائل بدون تداخل
+function displayFeelings() {
+    const container = document.getElementById("container");
+    container.innerHTML = "";
+    db.ref('feelings').once('value', snapshot => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        const keys = Object.keys(data);
+        const usedPositions = [];
+
+        keys.forEach(key => {
+            const box = document.createElement("div");
+            box.className = "feeling-box";
+            box.textContent = data[key];
+
+            // توليد مواقع عشوائية بدون تداخل
+            let attempts = 0;
+            let left, top;
+            do {
+                left = Math.random() * (window.innerWidth - 160);
+                top = Math.random() * (window.innerHeight - 60);
+                attempts++;
+            } while(usedPositions.some(pos => Math.abs(pos.left - left) < 160 && Math.abs(pos.top - top) < 60) && attempts < 100);
+
+            usedPositions.push({left, top});
+            box.style.left = left + "px";
+            box.style.top = top + "px";
+
+            container.appendChild(box);
+        });
+    });
+}
+
+// إنشاء النجوم في الخلفية
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+    star.style.top = `${Math.random() * window.innerHeight}px`;
+    star.style.left = `${Math.random() * window.innerWidth}px`;
+    star.style.opacity = Math.random() * 0.8 + 0.2;
+
+    if (i % 10 === 0) {
+        star.style.animation = `twinkleBig ${Math.random()*3+2}s infinite`;
+    } else {
+        star.style.animation = `moveUp ${Math.random()*3+2}s linear infinite`;
+    }
+
+    document.body.appendChild(star);
+}
+
+// Shooting stars
+function shootingStar() {
+    const shoot = document.createElement('div');
+    shoot.className = 'shooting';
+    shoot.style.top = `${Math.random() * window.innerHeight / 2}px`;
+    shoot.style.left = `-${Math.random() * 200}px`;
+    document.body.appendChild(shoot);
+
+    shoot.animate([
+        { transform: 'translateX(0) translateY(0)', opacity: 1 },
+        { transform: 'translateX(500px) translateY(200px)', opacity: 0 }
+    ], { duration: 1500, easing: 'ease-out' });
+
+    setTimeout(() => { shoot.remove(); }, 1500);
+}
+
+setInterval(() => { if(Math.random() < 0.6) shootingStar(); }, 2000);
+
+window.onload = displayFeelings;
+</script>
+
+</body>
+</html>
